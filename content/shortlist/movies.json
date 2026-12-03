@@ -88,5 +88,14 @@
     "month": "Oct",
     "year": "2026",
     "imdb": "https://www.imdb.com/title/tt45368240/"
+  },
+  {
+    "id": 11,
+    "title": "The Hunger Games: Sunrise on the Reaping",
+    "star": "Joseph Zada",
+    "director": "Francis Lawrence",
+    "month": "Nov",
+    "year": "2026",
+    "imdb": "https://www.imdb.com/title/tt32558705/"
   }
 ]
