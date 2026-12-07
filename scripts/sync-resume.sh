@@ -7,9 +7,9 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
 # Resume Auto-Sync Script
-# Copies resume from Documents to the repo, commits, pushes, and deploys to Vercel
+# Copies resume from ~/Resume to the repo, commits, pushes, and deploys to Vercel
 
-SOURCE="$HOME/Documents/Aadit_Shah_Resume.pdf"
+SOURCE="$HOME/Resume/Aadit_Shah_Resume.pdf"
 DEST="$HOME/Code/aaditshah.me/public/resume.pdf"
 REPO_DIR="$HOME/Code/aaditshah.me"
 LOG_FILE="$HOME/Library/Logs/resume-sync/resume-sync.log"
@@ -59,7 +59,7 @@ cd "$REPO_DIR"
 git add public/resume.pdf
 git commit -m "Update resume
 
-Auto-synced from ~/Documents/Aadit-Shah-Resume.pdf"
+Auto-synced from ~/Resume/Aadit_Shah_Resume.pdf"
 
 if [ $? -eq 0 ]; then
     git push origin main
