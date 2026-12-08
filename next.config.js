@@ -1,7 +1,7 @@
 const IMMUTABLE_ASSET_PREFIXES = ['/images', '/ballparks', '/summer', '/writing']
 
-// /jargon is a separate Next.js app (github.com/aadit2805/jargon) served through this domain.
-const JARGON_ORIGIN = 'https://jargon-ruddy.vercel.app'
+// Jargon (github.com/aadit2805/jargon) lives at its own subdomain; old /jargon links redirect there.
+const JARGON_ORIGIN = 'https://jargon.aaditshah.me'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -10,14 +10,10 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
   },
-  async rewrites() {
-    return [
-      { source: '/jargon', destination: `${JARGON_ORIGIN}/jargon` },
-      { source: '/jargon/:path+', destination: `${JARGON_ORIGIN}/jargon/:path+` },
-    ]
-  },
   async redirects() {
     return [
+      { source: '/jargon', destination: JARGON_ORIGIN, permanent: true },
+      { source: '/jargon/:path+', destination: `${JARGON_ORIGIN}/:path+`, permanent: true },
       {
         source: '/resume',
         destination: '/resume.pdf',

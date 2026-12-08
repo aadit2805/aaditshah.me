@@ -6,11 +6,10 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/admin/', '/jargon/admin/'],
+        disallow: ['/api/', '/admin/'],
       },
     ],
-    // Jargon (served under /jargon) has its own sitemap.
-    sitemap: [`${BASE}/sitemap.xml`, `${BASE}/jargon/sitemap.xml`],
+    sitemap: `${BASE}/sitemap.xml`,
     host: BASE,
   };
 }
