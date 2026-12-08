@@ -39,7 +39,7 @@ export default async function Note({ params }: { params: Promise<{ slug: string 
       <main>
         <article className="max-w-2xl mx-auto px-8 pb-24">
           <header className="mb-10">
-            <h1 className="font-sans font-semibold text-3xl md:text-4xl text-landing-primary leading-tight mb-3">
+            <h1 className="font-sans font-semibold text-3xl md:text-4xl text-landing-primary leading-tight md:leading-10 mb-3">
               {note.source ? (
                 <a
                   href={note.source}

@@ -1,6 +1,267 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --color-bone-50: #fdfcfa;
+  --color-bone-100: #faf7f2;
+  --color-bone-200: #f5f0e6;
+  --color-bone-300: #ebe4d6;
+  --color-bone-400: #ddd3c0;
+  --color-bone-500: #cfc2aa;
+  --color-bone-600: #b8a88c;
+  --color-bone-700: #9c8a6e;
+  --color-bone-800: #7a6b55;
+  --color-bone-900: #5c5041;
+
+  --color-espresso-50: #f7f5f3;
+  --color-espresso-100: #ede8e3;
+  --color-espresso-200: #ddd4ca;
+  --color-espresso-300: #c4b5a5;
+  --color-espresso-400: #a8927a;
+  --color-espresso-500: #8c7560;
+  --color-espresso-600: #75604d;
+  --color-espresso-700: #5f4d3f;
+  --color-espresso-800: #4a3c32;
+  --color-espresso-900: #3d3229;
+  --color-espresso-950: #2a231c;
+
+  --color-terracotta-50: #fbf6f3;
+  --color-terracotta-100: #f5eae3;
+  --color-terracotta-200: #ebd5c7;
+  --color-terracotta-300: #ddb9a2;
+  --color-terracotta-400: #cb9577;
+  --color-terracotta-500: #b87a58;
+  --color-terracotta-600: #a66748;
+  --color-terracotta-700: #8a533b;
+  --color-terracotta-800: #714534;
+  --color-terracotta-900: #5d3b2e;
+  --color-terracotta-950: #321d17;
+
+  --color-sage-50: #f6f7f4;
+  --color-sage-100: #e9ece4;
+  --color-sage-200: #d4daca;
+  --color-sage-300: #b5c0a5;
+  --color-sage-400: #94a37e;
+  --color-sage-500: #788862;
+  --color-sage-600: #5e6c4c;
+  --color-sage-700: #4a553e;
+  --color-sage-800: #3d4534;
+  --color-sage-900: #353c2f;
+  --color-sage-950: #1a1e16;
+
+  --color-landing-bg: #f5f2e9;
+  --color-landing-primary: #1a1a1a;
+  --color-landing-secondary: #4a4a4a;
+  --color-landing-muted: #6a6a6a;
+  --color-landing-border: #e8e8e6;
+  --color-landing-hover: #2a2a2a;
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-cormorant: var(--font-cormorant), Georgia, serif;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.6s ease-out forwards;
+  --animate-slide-in-right: slide-in-right 0.4s ease-out forwards;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* Custom utilities */
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+@utility animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+@utility animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+@utility animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+@utility animate-delay-500 {
+  animation-delay: 500ms;
+}
+
+@utility animate-delay-600 {
+  animation-delay: 600ms;
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hover lift effect */
+
+@utility hover-lift {
+  @apply transition-all duration-500 ease-out;
+
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px -12px rgba(74, 60, 50, 0.15);
+  }
+}
+
+/* Magnetic button effect base */
+
+@utility magnetic-wrap {
+  @apply relative inline-block;
+}
+
+/* Glass morphism */
+
+@utility glass {
+  background: rgba(250, 247, 242, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(221, 211, 192, 0.3);
+}
+
+@utility glass-dark {
+  background: rgba(61, 50, 41, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Animated underline */
+
+@utility link-slide {
+  @apply relative inline-block overflow-hidden;
+
+  &::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[2px] bg-terracotta-400;
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  &:hover::after {
+    transform: translateX(0);
+  }
+}
 
 @layer base {
   /*
@@ -46,72 +307,88 @@
   }
 }
 
-/* Grain texture overlay */
-.grain {
-  position: fixed;
-  top: -50%;
-  left: -50%;
-  right: -50%;
-  bottom: -50%;
-  width: 200%;
-  height: 200%;
-  background: transparent url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  opacity: 0.03;
-  pointer-events: none;
-  z-index: 9999;
-}
+@layer utilities {
+  /* Grain texture overlay */
+  .grain {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    width: 200%;
+    height: 200%;
+    background: transparent
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+  }
 
-/* Animated gradient blob */
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  25% { transform: translate(20px, -30px) scale(1.1); }
-  50% { transform: translate(-20px, 20px) scale(0.95); }
-  75% { transform: translate(30px, 10px) scale(1.05); }
-}
+  /* Animated gradient blob */
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    25% {
+      transform: translate(20px, -30px) scale(1.1);
+    }
+    50% {
+      transform: translate(-20px, 20px) scale(0.95);
+    }
+    75% {
+      transform: translate(30px, 10px) scale(1.05);
+    }
+  }
 
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.4;
-  animation: blob 20s ease-in-out infinite;
-}
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+    animation: blob 20s ease-in-out infinite;
+  }
 
-.blob-1 {
-  width: 400px;
-  height: 400px;
-  background: linear-gradient(135deg, #DDB9A2 0%, #CB9577 100%);
-  top: -100px;
-  right: -100px;
-  animation-delay: 0s;
-}
+  .blob-1 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, #ddb9a2 0%, #cb9577 100%);
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+  }
 
-.blob-2 {
-  width: 300px;
-  height: 300px;
-  background: linear-gradient(135deg, #B5C0A5 0%, #94A37E 100%);
-  bottom: 20%;
-  left: -100px;
-  animation-delay: -5s;
-}
+  .blob-2 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #b5c0a5 0%, #94a37e 100%);
+    bottom: 20%;
+    left: -100px;
+    animation-delay: -5s;
+  }
 
-.blob-3 {
-  width: 250px;
-  height: 250px;
-  background: linear-gradient(135deg, #EBD5C7 0%, #DDD3C0 100%);
-  top: 50%;
-  right: 10%;
-  animation-delay: -10s;
-}
+  .blob-3 {
+    width: 250px;
+    height: 250px;
+    background: linear-gradient(135deg, #ebd5c7 0%, #ddd3c0 100%);
+    top: 50%;
+    right: 10%;
+    animation-delay: -10s;
+  }
 
-/* Typography */
+  /* Typography */
+}
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif tracking-tight text-espresso-900;
   }
 
+  /* Plain line-height rather than leading-*: Tailwind 4's leading utilities also
+     override the line-height of any text-* class on the same element, which v3 didn't. */
   h1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-medium leading-tight;
+    @apply text-4xl font-medium;
+    line-height: 1.25;
+    @apply md:text-5xl lg:text-6xl;
   }
 
   h2 {
@@ -123,7 +400,8 @@
   }
 
   p {
-    @apply text-espresso-700 leading-relaxed;
+    @apply text-espresso-700;
+    line-height: 1.625;
   }
 
   a {
@@ -135,132 +413,74 @@
   }
 }
 
-/* Custom utilities */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  /* Marquee animation */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
   }
 
-  .animate-delay-100 { animation-delay: 100ms; }
-  .animate-delay-200 { animation-delay: 200ms; }
-  .animate-delay-300 { animation-delay: 300ms; }
-  .animate-delay-400 { animation-delay: 400ms; }
-  .animate-delay-500 { animation-delay: 500ms; }
-  .animate-delay-600 { animation-delay: 600ms; }
-
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
   }
 
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Hover lift effect */
-@layer components {
-  .hover-lift {
-    @apply transition-all duration-500 ease-out;
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 20px 40px -12px rgba(74, 60, 50, 0.15);
-  }
-}
-
-/* Magnetic button effect base */
-@layer components {
-  .magnetic-wrap {
-    @apply relative inline-block;
-  }
-}
-
-/* Glass morphism */
-@layer components {
-  .glass {
-    background: rgba(250, 247, 242, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(221, 211, 192, 0.3);
+  /* Stagger children animation */
+  @keyframes stagger-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  .glass-dark {
-    background: rgba(61, 50, 41, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-}
-
-/* Animated underline */
-@layer components {
-  .link-slide {
-    @apply relative inline-block overflow-hidden;
-  }
-
-  .link-slide::after {
-    content: '';
-    @apply absolute bottom-0 left-0 w-full h-[2px] bg-terracotta-400;
-    transform: translateX(-101%);
-    transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .link-slide:hover::after {
-    transform: translateX(0);
-  }
-}
-
-/* Marquee animation */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-
-/* Stagger children animation */
-@keyframes stagger-in {
-  from {
+  .stagger-children > * {
     opacity: 0;
-    transform: translateY(20px);
+    animation: stagger-in 0.6s ease-out forwards;
   }
-  to {
+
+  .stagger-children > *:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .stagger-children > *:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .stagger-children > *:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .stagger-children > *:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .stagger-children > *:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+  .stagger-children > *:nth-child(6) {
+    animation-delay: 0.6s;
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .reveal.revealed {
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* Focus styles */
 }
-
-.stagger-children > * {
-  opacity: 0;
-  animation: stagger-in 0.6s ease-out forwards;
-}
-
-.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
-.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
-.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
-.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
-.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
-.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
-
-/* Reveal on scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Focus styles */
 @layer base {
   :focus-visible {
-    @apply outline-none ring-2 ring-terracotta-400 ring-offset-2 ring-offset-bone-100;
+    @apply outline-hidden ring-2 ring-terracotta-400 ring-offset-2 ring-offset-bone-100;
   }
 }
 

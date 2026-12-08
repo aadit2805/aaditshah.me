@@ -1832,7 +1832,7 @@ ${review.review ? review.review.split('\n').map((line: string) => `  ${line}`).j
         transition={{ delay: 0.5 }}
         className="fixed bottom-4 left-0 right-0 text-center sm:hidden pointer-events-none"
       >
-        <span className="text-zinc-600 text-xs px-3 py-1.5 bg-zinc-900/80 rounded-full backdrop-blur-sm">
+        <span className="text-zinc-600 text-xs px-3 py-1.5 bg-zinc-900/80 rounded-full backdrop-blur-xs">
           Tap input to type • Press <span className="text-emerald-500">↵</span> or send button
         </span>
       </motion.div>

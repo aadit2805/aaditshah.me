@@ -6,7 +6,7 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 export type LightboxState = { photos: string[]; index: number; label: string };
 
 const btn =
-  'absolute flex items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70';
+  'absolute flex items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-xs transition-colors hover:bg-black/75 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white/70';
 
 /**
  * Fullscreen image lightbox with viewport-anchored controls and a carousel
@@ -29,7 +29,7 @@ export default function PhotoLightbox({
           if (e.key === 'ArrowLeft') { e.preventDefault(); onStep(-1); }
           if (e.key === 'ArrowRight') { e.preventDefault(); onStep(1); }
         }}
-        className="fixed inset-0 z-50 flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 items-center justify-center gap-0 rounded-none border-0 bg-transparent p-0 shadow-none [&>button]:hidden"
+        className="fixed inset-0 z-50 flex h-dvh w-screen max-w-none translate-x-0 translate-y-0 items-center justify-center gap-0 rounded-none border-0 bg-transparent p-0 shadow-none [&>button]:hidden"
       >
         {state && (() => {
           const total = state.photos.length;
@@ -79,7 +79,7 @@ export default function PhotoLightbox({
                   >
                     <ChevronRight className="h-6 w-6" />
                   </button>
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 font-mono text-xs text-white backdrop-blur-sm">
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 font-mono text-xs text-white backdrop-blur-xs">
                     {state.index + 1} / {total}
                   </div>
                 </>
