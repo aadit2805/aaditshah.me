@@ -1,11 +1,20 @@
 const IMMUTABLE_ASSET_PREFIXES = ['/images', '/ballparks', '/summer', '/writing']
 
+// /jargon is a separate Next.js app (github.com/aadit2805/jargon) served through this domain.
+const JARGON_ORIGIN = 'https://jargon-ruddy.vercel.app'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
     // Prefer AVIF (smaller) then WebP; cache optimized variants for a year.
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
+  },
+  async rewrites() {
+    return [
+      { source: '/jargon', destination: `${JARGON_ORIGIN}/jargon` },
+      { source: '/jargon/:path+', destination: `${JARGON_ORIGIN}/jargon/:path+` },
+    ]
   },
   async redirects() {
     return [
