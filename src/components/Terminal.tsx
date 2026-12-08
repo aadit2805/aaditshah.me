@@ -501,7 +501,9 @@ const Terminal = () => {
 
   // Initialize first tab
   useEffect(() => {
+    // Random PID has to be picked after mount so server and client markup match.
     const pid = Math.floor(Math.random() * 90000) + 10000;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setBasePid(pid);
     const firstTab = createTabSession(1, pid);
     firstTab.lines = [
@@ -605,7 +607,7 @@ const Terminal = () => {
 
   // Cursor blink
   useEffect(() => {
-    if (!TERM_CONFIG.cursorBlink) return setCursorVisible(true);
+    if (!TERM_CONFIG.cursorBlink) return; // cursorVisible starts true
     const interval = setInterval(() => setCursorVisible(v => !v), TERM_CONFIG.cursorBlinkInterval);
     return () => clearInterval(interval);
   }, []);

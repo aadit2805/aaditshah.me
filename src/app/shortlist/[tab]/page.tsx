@@ -51,18 +51,19 @@ export function generateStaticParams() {
   return TABS.map((tab) => ({ tab }));
 }
 
-export function generateMetadata({ params }: { params: { tab: string } }) {
-  const meta = META[params.tab as keyof typeof META];
+export async function generateMetadata({ params }: { params: Promise<{ tab: string }> }) {
+  const { tab } = await params;
+  const meta = META[tab as keyof typeof META];
   if (!meta) return {};
   return {
-    title: TAB_LABELS[params.tab as keyof typeof TAB_LABELS],
+    title: TAB_LABELS[tab as keyof typeof TAB_LABELS],
     description: meta.description,
-    alternates: { canonical: `/shortlist/${params.tab}` },
+    alternates: { canonical: `/shortlist/${tab}` },
   };
 }
 
-export default function ShortlistTab({ params }: { params: { tab: string } }) {
-  const { tab } = params;
+export default async function ShortlistTab({ params }: { params: Promise<{ tab: string }> }) {
+  const { tab } = await params;
   if (!TABS.includes(tab)) notFound();
 
   const songs = [...songdata].reverse();

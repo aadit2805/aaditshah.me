@@ -10,8 +10,9 @@ export function generateStaticParams() {
   return notesdata.map((n) => ({ slug: n.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const note = notesdata.find((n) => n.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const note = notesdata.find((n) => n.slug === slug);
   if (!note) return {};
   return {
     title: note.title,
@@ -27,8 +28,9 @@ function formatDate(iso: string) {
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
-export default function Note({ params }: { params: { slug: string } }) {
-  const note = notesdata.find((n) => n.slug === params.slug);
+export default async function Note({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const note = notesdata.find((n) => n.slug === slug);
   if (!note) notFound();
 
   return (

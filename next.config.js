@@ -14,6 +14,15 @@ const nextConfig = {
     return [
       { source: '/jargon', destination: JARGON_ORIGIN, permanent: true },
       { source: '/jargon/:path+', destination: `${JARGON_ORIGIN}/:path+`, permanent: true },
+      // Legacy /shortlist?tab=<slug> links. Done here rather than in a page because a
+      // page-level redirect() now streams a 200 with a meta refresh instead of a 307.
+      {
+        source: '/shortlist',
+        has: [{ type: 'query', key: 'tab', value: '(?<tab>[a-z0-9-]+)' }],
+        destination: '/shortlist/:tab',
+        permanent: false,
+      },
+      { source: '/shortlist', destination: '/shortlist/songs', permanent: false },
       {
         source: '/resume',
         destination: '/resume.pdf',
