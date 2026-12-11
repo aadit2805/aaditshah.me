@@ -1,5 +1,21 @@
 [
   {
+    "id": 8,
+    "title": "Jargon",
+    "tagline": "A living dictionary of tech and AI slang",
+    "description": "A pipeline watches X, Hacker News and a handful of blogs for phrases that many different people suddenly start using, then has Claude write a cited entry for each one with its earliest known use, how its meaning changed, and a weekly usage chart.",
+    "technologies": ["TypeScript", "Next.js", "Cloudflare Workers", "Cloudflare Workflows", "Postgres", "Neon", "Drizzle", "Claude AI", "X API"],
+    "highlights": [
+      "Detects new terms by spikes in distinct authors, so one account repeating a phrase can't trigger it",
+      "Searches the full histories of HN and X to find each term's earliest use in its current sense",
+      "Claude drafts only from gathered posts, and any claim without a valid citation is dropped"
+    ],
+    "github": "",
+    "live": "https://jargon.aaditshah.me",
+    "featured": true,
+    "date": "2026-12"
+  },
+  {
     "id": 7,
     "title": "pgbox",
     "tagline": "A real Postgres for every name",

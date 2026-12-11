@@ -252,7 +252,7 @@ const PROJECTS_TEXT = `
 \x1b[1;38;5;79m━━━ PROJECTS ━━━\x1b[0m
 
 ${projdata.map((p, i) => {
-  const ghUrl = p.github.replace('https://', '');
+  const ghUrl = (p.github || p.live).replace('https://', '');
   return `\x1b[1;38;5;250m[${i + 1}] ${p.title}\x1b[0m
     \x1b[38;5;79m❯\x1b[0m ${p.tagline}
     \x1b[38;5;244m${p.description}\x1b[0m
