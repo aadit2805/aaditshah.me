@@ -11,9 +11,7 @@ export default function Projects() {
   return (
     <div className="min-h-screen bg-landing-bg">
       <MinimalNav currentPage="projects" />
-      <main>
-        <ProjectShowcase />
-      </main>
+      <main><ProjectShowcase /></main>
     </div>
   );
 }

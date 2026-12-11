@@ -3,89 +3,53 @@ import { Redis } from '@upstash/redis';
 
 type RateLimitResult = { allowed: boolean; reason?: string };
 
-const PER_IP = { tokens: 15, window: '60 s' } as const;
-const GLOBAL = { tokens: 100, window: '60 s' } as const;
+const PER_IP = 15;
+const GLOBAL = 100;
+const WINDOW_MS = 60_000;
+const BUSY_MSG = 'Server is busy. Try again in a minute.';
+const SLOW_MSG = 'Slow down — too many messages. Try again in a minute.';
 
-let perIpLimiter: Ratelimit | null = null;
-let globalLimiter: Ratelimit | null = null;
+const url = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
+const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
+const upstashConfigured = !!url && !!token;
 
-// The Vercel Marketplace install of Upstash sets KV_REST_API_*; a direct Upstash
-// setup sets UPSTASH_REDIS_REST_*. Accept either so the limiter is real on both.
-const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL ?? process.env.KV_REST_API_URL;
-const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN ?? process.env.KV_REST_API_TOKEN;
-const upstashConfigured = !!REDIS_URL && !!REDIS_TOKEN;
+const redis = upstashConfigured ? new Redis({ url, token }) : null;
+const mkLimiter = (tokens: number, prefix: string) =>
+  redis ? new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(tokens, '60 s'), prefix, analytics: true }) : null;
 
-if (upstashConfigured) {
-  const redis = new Redis({ url: REDIS_URL, token: REDIS_TOKEN });
-  perIpLimiter = new Ratelimit({
-    redis,
-    limiter: Ratelimit.slidingWindow(PER_IP.tokens, PER_IP.window),
-    prefix: 'chat:ip',
-    analytics: true,
-  });
-  globalLimiter = new Ratelimit({
-    redis,
-    limiter: Ratelimit.slidingWindow(GLOBAL.tokens, GLOBAL.window),
-    prefix: 'chat:global',
-    analytics: true,
-  });
-}
+const perIpLimiter = mkLimiter(PER_IP, 'chat:ip');
+const globalLimiter = mkLimiter(GLOBAL, 'chat:global');
 
-// ───────── In-memory fallback (when Upstash is not configured) ─────────
-const memMap = new Map<string, { windowStart: number; count: number }>();
-let memGlobalCount = 0;
-let memGlobalStart = Date.now();
-const WINDOW_MS = 60 * 1000;
-
-function memCheck(ip: string): RateLimitResult {
-  const now = Date.now();
-  if (now - memGlobalStart > WINDOW_MS) {
-    memGlobalCount = 0;
-    memGlobalStart = now;
-  }
-  memGlobalCount++;
-  if (memGlobalCount > GLOBAL.tokens) {
-    return { allowed: false, reason: 'Server is busy. Try again in a minute.' };
-  }
-
-  const rec = memMap.get(ip);
-  if (!rec || now - rec.windowStart > WINDOW_MS) {
-    memMap.set(ip, { windowStart: now, count: 1 });
-    return { allowed: true };
-  }
-  rec.count++;
-  if (rec.count > PER_IP.tokens) {
-    return { allowed: false, reason: 'Slow down — too many messages. Try again in a minute.' };
-  }
-  return { allowed: true };
-}
+const memMap = new Map<string, { start: number; count: number }>();
+let memGlobal = { start: Date.now(), count: 0 };
 
 if (!upstashConfigured && typeof setInterval !== 'undefined') {
   setInterval(() => {
     const now = Date.now();
-    for (const [ip, rec] of memMap) {
-      if (now - rec.windowStart > WINDOW_MS * 5) memMap.delete(ip);
-    }
-  }, 5 * 60 * 1000);
+    for (const [ip, rec] of memMap) if (now - rec.start > WINDOW_MS * 5) memMap.delete(ip);
+  }, 5 * WINDOW_MS);
+}
+
+function memCheck(ip: string): RateLimitResult {
+  const now = Date.now();
+  if (now - memGlobal.start > WINDOW_MS) memGlobal = { start: now, count: 0 };
+  if (++memGlobal.count > GLOBAL) return { allowed: false, reason: BUSY_MSG };
+
+  const rec = memMap.get(ip);
+  if (!rec || now - rec.start > WINDOW_MS) {
+    memMap.set(ip, { start: now, count: 1 });
+    return { allowed: true };
+  }
+  return ++rec.count > PER_IP ? { allowed: false, reason: SLOW_MSG } : { allowed: true };
 }
 
 export async function checkRateLimit(ip: string): Promise<RateLimitResult> {
   if (!upstashConfigured) return memCheck(ip);
-
-  const [globalRes, ipRes] = await Promise.all([
-    globalLimiter!.limit('site'),
-    perIpLimiter!.limit(ip || 'unknown'),
-  ]);
-
-  if (!globalRes.success) {
-    return { allowed: false, reason: 'Server is busy. Try again in a minute.' };
-  }
-  if (!ipRes.success) {
-    return { allowed: false, reason: 'Slow down — too many messages. Try again in a minute.' };
-  }
+  const [globalRes, ipRes] = await Promise.all([globalLimiter!.limit('site'), perIpLimiter!.limit(ip || 'unknown')]);
+  if (!globalRes.success) return { allowed: false, reason: BUSY_MSG };
+  if (!ipRes.success) return { allowed: false, reason: SLOW_MSG };
   return { allowed: true };
 }
 
 export const rateLimitMode = upstashConfigured ? 'upstash' : 'in-memory';
-// One line per cold start in the function logs, so a misnamed env var is obvious.
 console.log(`[ratelimit] mode=${rateLimitMode}`);

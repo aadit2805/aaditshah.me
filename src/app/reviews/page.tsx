@@ -12,9 +12,7 @@ export default function Reviews() {
   return (
     <div className="min-h-screen bg-landing-bg">
       <MinimalNav currentPage="reviews" />
-      <main>
-        <MediaRatingSystem reviews={getReviews()} />
-      </main>
+      <main><MediaRatingSystem reviews={getReviews()} /></main>
     </div>
   );
 }
