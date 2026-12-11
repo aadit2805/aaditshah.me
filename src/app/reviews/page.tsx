@@ -1,5 +1,6 @@
 import MinimalNav from '../../components/MinimalNav';
 import MediaRatingSystem from '@/components/MediaRatingSystem';
+import { getReviews } from '@/lib/content';
 
 export const metadata = {
   title: 'reviews',
@@ -12,7 +13,7 @@ export default function Reviews() {
     <div className="min-h-screen bg-landing-bg">
       <MinimalNav currentPage="reviews" />
       <main>
-        <MediaRatingSystem />
+        <MediaRatingSystem reviews={getReviews()} />
       </main>
     </div>
   );

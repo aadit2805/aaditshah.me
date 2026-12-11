@@ -448,7 +448,7 @@ const createTabSession = (id: number, pid: number): Tab => ({
 // TERMINAL COMPONENT
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const Terminal = () => {
+const Terminal = ({ reviews: reviewsData }: { reviews: Review[] }) => {
   const router = useRouter();
 
   // Tab management
@@ -472,19 +472,10 @@ const Terminal = () => {
   const [memoryInfo, setMemoryInfo] = useState<{ used: number; total: number; percent: number | string }>({ used: 0, total: 0, percent: 0 });
   const [isMobile, setIsMobile] = useState(false);
 
-  // Reviews data
-  const [reviewsData, setReviewsData] = useState<Review[]>([]);
 
   const terminalRef = useRef<HTMLDivElement>(null);
   const hiddenInputRef = useRef<HTMLInputElement>(null);
   const prevChatModeRef = useRef(false);
-
-  // Load reviews data
-  useEffect(() => {
-    import('../app/reviews/revdata.json').then(data => {
-      setReviewsData(data.default || data);
-    }).catch(() => setReviewsData([]));
-  }, []);
 
   // Detect mobile
   useEffect(() => {

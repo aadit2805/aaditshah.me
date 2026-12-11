@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import MinimalNav from '../../../components/MinimalNav';
-import notesRaw from '../writingdata.json';
-import type { Note as NoteEntry } from '@/types/content';
+import { getNotes } from '@/lib/content';
 
-const notesdata = notesRaw as NoteEntry[];
+const notesdata = getNotes();
 
 export function generateStaticParams() {
   return notesdata.map((n) => ({ slug: n.slug }));

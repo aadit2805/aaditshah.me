@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SHORTLIST_TABS } from '@/lib/shortlist';
-import writingRaw from './writing/writingdata.json';
-import type { Note } from '@/types/content';
+import { getNotes } from '@/lib/content';
 
 const BASE = 'https://aaditshah.me';
 
@@ -26,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === '' ? 1.0 : 0.7,
   }));
 
-  const writingEntries: MetadataRoute.Sitemap = (writingRaw as Note[]).map((note) => ({
+  const writingEntries: MetadataRoute.Sitemap = getNotes().map((note) => ({
     url: `${BASE}/writing/${note.slug}`,
     lastModified: note.date ? new Date(note.date) : now,
     changeFrequency: 'yearly',

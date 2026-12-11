@@ -1,12 +1,6 @@
-"use client";
-
-import dynamic from 'next/dynamic';
-
-const Terminal = dynamic(() => import('../../components/Terminal'), {
-  ssr: false,
-  loading: () => <div className="min-h-screen bg-zinc-950" />,
-});
+import { getReviews } from '@/lib/content';
+import TerminalLoader from './TerminalLoader';
 
 export default function TerminalPage() {
-  return <Terminal />;
+  return <TerminalLoader reviews={getReviews()} />;
 }

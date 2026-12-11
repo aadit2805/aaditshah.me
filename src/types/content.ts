@@ -1,4 +1,4 @@
-// Shared shapes for the JSON content under /content and generated data files.
+// Shared shapes for the JSON content under /content and the markdown loaded by src/lib/content.ts.
 
 export type Note = {
   slug: string;

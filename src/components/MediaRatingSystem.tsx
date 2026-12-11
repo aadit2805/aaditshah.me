@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from 'react';
-import revdata from '../app/reviews/revdata.json';
 import type { Review } from '@/types/content';
 import {
   Dialog,
@@ -11,7 +10,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 
-const MediaRatingSystem = () => {
+const MediaRatingSystem = ({ reviews }: { reviews: Review[] }) => {
   const [sortConfig, setSortConfig] = useState({ key: 'date', direction: 'desc' });
   const [selectedItem, setSelectedItem] = useState<Review | null>(null);
 
@@ -22,7 +21,7 @@ const MediaRatingSystem = () => {
     }));
   };
 
-  const sortedItems = [...(revdata as Review[])].sort((a, b) => {
+  const sortedItems = [...reviews].sort((a, b) => {
     if (sortConfig.key === 'rating') {
       return sortConfig.direction === 'desc' ? b.rating - a.rating : a.rating - b.rating;
     }

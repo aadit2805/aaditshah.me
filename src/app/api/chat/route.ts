@@ -5,7 +5,7 @@ import personality from '../../../../content/personality.json';
 import songdata from '../../../../content/shortlist/songs.json';
 import moviedata from '../../../../content/shortlist/movies.json';
 import projdata from '../../../../content/projects.json';
-import revdata from '../../reviews/revdata.json';
+import { getReviews } from '@/lib/content';
 import { checkRateLimit } from '@/lib/ratelimit';
 
 // Lazy so `next build` (which evaluates this module without ANTHROPIC_API_KEY) never
@@ -83,7 +83,7 @@ function buildSystemPrompt() {
 
   // --- Film opinions & reviews ---
   const filmTakes = personality.opinions.film.takes.map(t => `- ${t}`).join('\n');
-  const topReviews = [...revdata]
+  const topReviews = [...getReviews()]
     .sort((a, b) => b.rating - a.rating)
     .slice(0, 10)
     .map(r => {

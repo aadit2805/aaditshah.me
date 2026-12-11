@@ -4,15 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "predev": "npm run generate",
     "build": "next build",
-    "prebuild": "npm run generate",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "generate": "node scripts/build-reviews.js && node scripts/build-writing.js",
-    "build-reviews": "node scripts/build-reviews.js",
-    "build-writing": "node scripts/build-writing.js"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
@@ -25,7 +20,9 @@
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.1",
+    "gray-matter": "^4.0.3",
     "lucide-react": "^1.88.0",
+    "marked": "^18.4.1",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -39,7 +36,6 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
-    "marked": "^18.0.4",
     "postcss": "^8",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"

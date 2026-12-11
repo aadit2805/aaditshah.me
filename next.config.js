@@ -5,6 +5,10 @@ const JARGON_ORIGIN = 'https://jargon.aaditshah.me'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The chat route reads review markdown at request time, so ship those files with it.
+  outputFileTracingIncludes: {
+    '/api/chat': ['./content/reviews/*.md'],
+  },
   images: {
     // Prefer AVIF (smaller) then WebP; cache optimized variants for a year.
     formats: ['image/avif', 'image/webp'],

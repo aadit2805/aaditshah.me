@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import MinimalNav from '../../components/MinimalNav';
-import notesRaw from './writingdata.json';
-import type { Note } from '@/types/content';
+import { getNotes } from '@/lib/content';
 
-const notesdata = notesRaw as Note[];
+const notesdata = getNotes();
 
 export const metadata = {
   title: 'writing',
