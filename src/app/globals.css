@@ -2,22 +2,23 @@
 @plugin 'tailwindcss-animate';
 
 @theme {
-  --color-bone-100: #faf7f2;
-  --color-bone-300: #ebe4d6;
-  --color-espresso-600: #75604d;
-  --color-espresso-700: #5f4d3f;
-  --color-espresso-900: #3d3229;
-  --color-espresso-950: #2a231c;
-  --color-terracotta-200: #ebd5c7;
-  --color-terracotta-400: #cb9577;
-  --color-terracotta-600: #a66748;
+  --color-bone-100: #ddd6c9;
+  --color-bone-300: #cec5b6;
+  --color-espresso-600: #634b3b;
+  --color-espresso-700: #401d0d;
+  --color-espresso-900: #401d0d;
+  --color-espresso-950: #401d0d;
+  --color-terracotta-200: #cec5b6;
+  --color-terracotta-400: #914515;
+  --color-terracotta-600: #914515;
 
-  --color-landing-bg: #f5f2e9;
-  --color-landing-primary: #1a1a1a;
-  --color-landing-secondary: #4a4a4a;
-  --color-landing-muted: #6a6a6a;
-  --color-landing-border: #e8e8e6;
-  --color-landing-hover: #2a2a2a;
+  --color-landing-bg: #ddd6c9;
+  --color-landing-primary: #401d0d;
+  --color-landing-secondary: #401d0d;
+  --color-landing-muted: #634b3b;
+  --color-landing-border: #8e8271;
+  --color-landing-hover: #914515;
+  --color-landing-accent: #914515;
 
   --color-border: hsl(var(--border));
   --color-ring: hsl(var(--ring));
@@ -44,12 +45,12 @@
 
 @layer base {
   :root {
-    --background: 45 38% 94%;
-    --foreground: 27 20% 20%;
-    --muted-foreground: 0 0% 42%;
-    --accent: 40 34% 88%;
-    --border: 60 4% 91%;
-    --ring: 21 40% 53%;
+    --background: 39 23% 83%;
+    --foreground: 19 66% 15%;
+    --muted-foreground: 24 25% 31%;
+    --accent: 38 20% 76%;
+    --border: 35 11% 50%;
+    --ring: 23 75% 33%;
     --radius: 0.75rem;
   }
 
@@ -78,7 +79,7 @@
   :focus-visible { @apply outline-hidden ring-2 ring-terracotta-400 ring-offset-2 ring-offset-bone-100; }
 }
 
-::selection { @apply bg-terracotta-200 text-espresso-900; }
+::selection { @apply bg-espresso-900 text-bone-100; }
 .bg-zinc-950 ::selection { background: rgba(16, 185, 129, 0.3); color: inherit; }
 .scrollbar-thin { scrollbar-width: thin; }
 
@@ -95,7 +96,7 @@
 .prose-aadit p { @apply leading-relaxed; }
 .prose-aadit h2 { @apply font-sans font-semibold text-2xl text-landing-primary mt-10 mb-3; }
 .prose-aadit h3 { @apply font-sans font-semibold text-xl text-landing-primary mt-8 mb-2; }
-.prose-aadit a { @apply text-landing-primary underline underline-offset-2 decoration-landing-border hover:decoration-landing-muted transition-colors; }
+.prose-aadit a { @apply text-landing-primary underline underline-offset-4 decoration-landing-accent hover:decoration-landing-primary transition-colors; }
 .prose-aadit strong { @apply font-semibold; }
 .prose-aadit em { @apply italic; }
 .prose-aadit ul, .prose-aadit ol { @apply pl-6 space-y-2; }
