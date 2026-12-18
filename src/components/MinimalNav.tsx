@@ -22,7 +22,7 @@ export default function MinimalNav({ currentPage }: { currentPage?: string }) {
 
         <nav className="hidden sm:flex gap-8 text-base">
           {NAV_LINKS.map(({ href, label, key }) => (
-            <Link key={key} href={href} className={`font-sans transition-colors ${currentPage === key ? 'text-landing-primary' : 'text-landing-muted hover:text-landing-hover'}`}>
+            <Link key={key} href={href} className={`font-sans transition-colors ${currentPage === key ? 'text-landing-primary underline decoration-landing-accent decoration-[1.5px] underline-offset-[6px]' : 'text-landing-muted hover:text-landing-hover'}`}>
               {label}
             </Link>
           ))}

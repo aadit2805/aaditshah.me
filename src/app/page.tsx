@@ -18,7 +18,7 @@ export default function Home() {
       <main className="max-w-2xl mx-auto px-8 pb-24">
         <p className="font-sans text-landing-secondary mb-16 leading-relaxed">
           Howdy, I&apos;m Aadit! I&apos;m studying Computer Science at Texas A&amp;M and enjoy building things for the web in my free time. I&apos;m currently interning at{' '}
-          <a href="https://mintlify.com" target="_blank" rel="noopener noreferrer" className="text-landing-primary hover:text-landing-hover transition-colors underline underline-offset-2">Mintlify</a>
+          <a href="https://mintlify.com" target="_blank" rel="noopener noreferrer" className="text-landing-primary hover:text-landing-hover transition-colors underline underline-offset-4 decoration-landing-accent decoration-[1.5px]">Mintlify</a>
           {' '}and I recently won the Capital One Challenge at TAMUhack!
         </p>
 
@@ -50,7 +50,7 @@ export default function Home() {
 
         <Link href="/terminal" className="inline-flex items-center font-mono text-sm text-landing-muted hover:text-landing-primary transition-colors">
           <span>$ enter terminal</span>
-          <span className="ml-1 animate-pulse">_</span>
+          <span className="ml-1 animate-pulse text-landing-accent">_</span>
         </Link>
       </main>
     </div>

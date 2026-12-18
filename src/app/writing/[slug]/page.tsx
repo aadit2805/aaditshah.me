@@ -27,7 +27,7 @@ export default async function Note({ params }: { params: Promise<{ slug: string 
           <header className="mb-10">
             <h1 className="font-sans font-semibold text-3xl md:text-4xl text-landing-primary leading-tight md:leading-10 mb-3">
               {note.source ? (
-                <a href={note.source} target="_blank" rel="noopener noreferrer" className="hover:text-landing-hover transition-colors">{note.title}</a>
+                <a href={note.source} target="_blank" rel="noopener noreferrer" className="text-landing-primary hover:text-landing-hover transition-colors">{note.title}</a>
               ) : note.title}
             </h1>
             <p className="font-sans text-sm text-landing-muted">{formatIsoDate(note.date, 'long')}</p>

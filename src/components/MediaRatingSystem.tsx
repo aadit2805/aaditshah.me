@@ -36,7 +36,7 @@ export default function MediaRatingSystem({ reviews }: { reviews: Review[] }) {
               aria-label={`Sort by ${key}${active ? `, ${SORT_LABELS[key][sort.dir === 'desc' ? 0 : 1]}` : ''}`}
               className={`font-sans text-sm transition-colors ${active ? 'text-landing-primary font-medium' : 'text-landing-muted hover:text-landing-hover'}`}
             >
-              {key} {active && (sort.dir === 'desc' ? '\u2193' : '\u2191')}
+              {key} {active && <span aria-hidden="true" className="text-landing-accent">{sort.dir === 'desc' ? '\u2193' : '\u2191'}</span>}
             </button>
           );
         })}

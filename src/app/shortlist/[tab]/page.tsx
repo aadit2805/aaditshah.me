@@ -64,7 +64,7 @@ export default async function ShortlistTab({ params }: { params: Promise<{ tab: 
               <Link
                 key={key}
                 href={`/shortlist/${key}`}
-                className={`font-sans text-sm transition-colors ${tab === key ? 'text-landing-primary' : 'text-landing-muted hover:text-landing-secondary'}`}
+                className={`font-sans text-sm transition-colors ${tab === key ? 'text-landing-primary underline decoration-landing-accent decoration-[1.5px] underline-offset-[5px]' : 'text-landing-muted hover:text-landing-secondary'}`}
               >
                 {TAB_META[key].label}
               </Link>
