@@ -86,5 +86,13 @@
     "month": "Nov",
     "year": "2026",
     "spotify": "https://open.spotify.com/track/22iZ9lazlmjPO9sp0uzUex"
+  },
+  {
+    "id": 12,
+    "title": "Purple",
+    "artist": "Olivia Rodrigo",
+    "month": "Dec",
+    "year": "2026",
+    "spotify": "https://open.spotify.com/track/4XYCWx98N3h7Y4FtDFmpd5"
   }
 ]

@@ -97,5 +97,14 @@
     "month": "Nov",
     "year": "2026",
     "imdb": "https://www.imdb.com/title/tt32558705/"
+  },
+  {
+    "id": 12,
+    "title": "Dune: Part Three",
+    "star": "Timothée Chalamet",
+    "director": "Denis Villeneuve",
+    "month": "Dec",
+    "year": "2026",
+    "imdb": "https://www.imdb.com/title/tt31378509/"
   }
 ]
