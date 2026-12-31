@@ -120,8 +120,6 @@ ${W}Media${R}
   ${G}shortlist${R}  Overview of every list
   ${G}songs${R}      Song of the month
   ${G}movies${R}     Movie of the month
-  ${G}books${R}      Currently reading
-  ${G}summer${R}     Summer 26 list
   ${G}ballparks${R}  Ballparks visited
   ${G}reviews${R}    Film & TV reviews
 ${W}Interactive${R}
@@ -162,14 +160,14 @@ const SHORTLIST_TEXT = (() => {
   return `${hdr('SHORTLIST')}${[
     sec('Song of the month', 'songs', [...songdata].reverse().slice(0, 3).map(songLine).join('\n')),
     sec('Movie of the month', 'movies', [...moviedata].reverse().slice(0, 3).map(movieLine).join('\n')),
-    sec('Currently reading', 'books', booksdata.length ? booksdata.slice(0, 3).map(bookLine).join('\n') : `  ${M}nothing yet${R}`),
-    sec('Summer 26', 'summer', summerdata.slice(0, 3).map(summerLine).join('\n')),
+    // sec('Currently reading', 'books', booksdata.length ? booksdata.slice(0, 3).map(bookLine).join('\n') : `  ${M}nothing yet${R}`),
+    // sec('Summer 26', 'summer', summerdata.slice(0, 3).map(summerLine).join('\n')),
     sec('Ballparks', 'ballparks', ballparkdata.slice(0, 3).map(ballparkLine).join('\n')),
   ].join('\n\n')}\n\n${M}Showing up to 3 per list — run a category name for the rest.${R}\n`;
 })();
 
 const COMMANDS = [
-  'help', 'about', 'projects', 'skills', 'shortlist', 'songs', 'movies', 'books', 'summer', 'ballparks', 'reviews',
+  'help', 'about', 'projects', 'skills', 'shortlist', 'songs', 'movies', /* 'books', 'summer', */ 'ballparks', 'reviews',
   'resume', 'socials', 'chat', 'clear', 'ls', 'pwd', 'cd', 'cat', 'echo', 'env', 'whoami', 'date', 'neofetch', 'exit',
   'history', 'which', 'man', 'grep', 'head', 'tail', 'tree',
 ];
@@ -412,8 +410,8 @@ ${G}       .cooc,.    .,coo:.\n\n`;
       case 'shortlist': return { type: 'shortlist', content: SHORTLIST_TEXT };
       case 'songs': case 'song': return { type: 'raw', content: SONGS_TEXT };
       case 'movies': case 'movie': return { type: 'raw', content: MOVIES_TEXT };
-      case 'books': case 'book': case 'reading': return { type: 'raw', content: BOOKS_TEXT };
-      case 'summer': case 'summer26': case 'summer-26': return { type: 'raw', content: SUMMER_TEXT };
+      // case 'books': case 'book': case 'reading': return { type: 'raw', content: BOOKS_TEXT };
+      // case 'summer': case 'summer26': case 'summer-26': return { type: 'raw', content: SUMMER_TEXT };
       case 'ballparks': case 'ballpark': case 'stadiums': return { type: 'raw', content: BALLPARKS_TEXT };
       case 'socials': case 'contact': case 'links': return { type: 'raw', content: SOCIALS_TEXT };
       case 'resume': case 'cv':

@@ -14,8 +14,8 @@ import { SHORTLIST_TABS, type ShortlistTab } from '@/lib/shortlist';
 const TAB_META: Record<ShortlistTab, { label: string; description: string }> = {
   songs: { label: 'songs', description: 'A monthly log of Aadit Shah’s favorite song discoveries and revisits.' },
   movies: { label: 'movies', description: 'A monthly log of Aadit Shah’s favorite film discoveries and revisits.' },
-  books: { label: 'books', description: 'Books Aadit Shah is reading and planning to read.' },
-  'summer-26': { label: 'summer 26', description: 'Aadit Shah’s summer 2026 list — things to do, places to eat, trips to take.' },
+  // books: { label: 'books', description: 'Books Aadit Shah is reading and planning to read.' },
+  // 'summer-26': { label: 'summer 26', description: 'Aadit Shah’s summer 2026 list — things to do, places to eat, trips to take.' },
   ballparks: { label: 'ballparks', description: 'MLB ballparks Aadit Shah has been to.' },
 };
 

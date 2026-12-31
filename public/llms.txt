@@ -19,8 +19,6 @@
 - [Music](https://aaditshah.me/music): Recently played tracks and playlists from Spotify
 - [Shortlist - Songs](https://aaditshah.me/shortlist/songs): Monthly song favorites
 - [Shortlist - Movies](https://aaditshah.me/shortlist/movies): Monthly movie favorites
-- [Shortlist - Summer 26](https://aaditshah.me/shortlist/summer-26): Summer 2026 goals and bucket list
-- [Shortlist - Currently reading](https://aaditshah.me/shortlist/books): Books in progress and on the to-read list
 - [Terminal](https://aaditshah.me/terminal): Interactive AI chat — ask Aadit anything about his work, projects, or opinions
 
 ## Contact
